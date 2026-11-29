@@ -71,7 +71,7 @@ export function datasheetSvg(i: SheetInput): string {
 
   /* ------------------------------------------------------------ intestazione */
   o.push(`<rect x="0" y="0" width="${W}" height="5" fill="${P.accent}"/>`);
-  o.push(logoSvgAt(M, 15, 176)); // logo originale vettoriale (lib/brand-logo.ts)
+  o.push(logoSvgAt(M, 12, 160)); // logo della prima versione, vettoriale (lib/brand-logo.ts)
   text(W - M, 32, "DATASHEET", { size: 9, weight: 700, fill: P.accent, anchor: "end", spacing: 3.2, mono: true });
   text(W - M, 46, `N. ${i.number}`, { size: 7.5, fill: P.muted, anchor: "end", mono: true });
   text(W - M, 57, i.date, { size: 7.5, fill: P.muted, anchor: "end", mono: true });
@@ -173,9 +173,8 @@ export function datasheetSvg(i: SheetInput): string {
   text(M, fy + 20, i.company.legalName, { size: 8.6, weight: 700, fill: "#ffffff" });
   text(M, fy + 32, i.company.address, { size: 6.6, fill: "#b9c6d3" });
   text(M, fy + 43, `${i.company.contact} · P.IVA ${i.company.vat}`, { size: 6.6, fill: "#b9c6d3" });
-  // logo originale anche nel piè di pagina, su riquadro bianco (non esiste una versione per fondo scuro)
-  o.push(`<rect x="${W / 2 + 22}" y="${fy + 12}" width="118" height="30" rx="3" fill="#ffffff"/>`);
-  o.push(logoSvgAt(W / 2 + 27, fy + 16.2, 108));
+  // stesso logo nel piè di pagina, versione per fondo scuro (riga in maiuscolo bianca), senza riquadro
+  o.push(logoSvgAt(W / 2 + 22, fy + 11, 100, true));
   text(W - M, fy + 20, i.company.site, { size: 8.6, weight: 700, fill: "#ffffff", anchor: "end" });
   text(W - M, fy + 32, i.code, { size: 6.6, fill: "#b9c6d3", anchor: "end", mono: true });
   text(W - M, fy + 43, `${i.number} · 1/1`, { size: 6.6, fill: "#b9c6d3", anchor: "end", mono: true });

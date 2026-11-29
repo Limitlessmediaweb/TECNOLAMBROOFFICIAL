@@ -8,6 +8,8 @@ import { ArrowDown, ArrowRight, Play, RotateCcw, ShieldCheck } from "lucide-reac
 import { isTouch, loadGsap, MQ } from "@/lib/motion";
 import { CHAPTER_EDGES, L, PANEL_WINDOWS, chapterOfP, clamp01, sOfP, sstep } from "@/lib/journey/path";
 import type { JourneyScene } from "@/lib/journey/scene";
+import { activeHeroClip } from "@/data/hero-clip";
+import { HeroClip } from "./HeroClip";
 import "./journey.css";
 
 export type JourneyText = Record<
@@ -51,8 +53,8 @@ const writeSkip = (on: boolean) => {
  *  - live: scena 3D fissata allo schermo, camera guidata dallo scroll (GSAP ScrollTrigger);
  *  - calm: prefers-reduced-motion, capitoli fermi con il pezzo che ruota piano;
  *  - static: senza WebGL (o senza JavaScript) i capitoli sono una pagina normale con le foto vere.
- * Telefoni e tablet (html[data-touch], 28/11/2026): sempre static, con scorrimento nativo; nell'hero
- * un video in loop (render 3D della flessibile twistabile) al posto della scena legata allo scroll.
+ * Telefoni e tablet (html[data-touch], 28/11/2026): sempre static, con scorrimento nativo.
+ * Hero (29/11/2026): solo testo + 3D; dietro, a tutto schermo, la clip in loop quando arriva (HeroClip).
  * Il layout static vale dal primo paint (CSS su html[data-touch]): nessun salto all'idratazione.
  */
 export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
@@ -210,22 +212,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       window.clearTimeout(fadeTimer);
     };
 
-    if (mode === "static") {
-      // Video vero dell'hero: parte quando è sullo schermo, si ferma quando esce. Con
-      // prefers-reduced-motion resta il fotogramma iniziale (poster).
-      const video = root.querySelector<HTMLVideoElement>("[data-sj-video]");
-      if (!video || window.matchMedia(MQ.reduce).matches) return cleanBase;
-      video.preload = "auto";
-      const vio = new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) void video.play().catch(() => {});
-        else video.pause();
-      });
-      vio.observe(video);
-      return () => {
-        vio.disconnect();
-        cleanBase();
-      };
-    }
+    // senza scena 3D: niente altro da collegare (la clip dell'hero, se c'è, si gestisce da sola: HeroClip)
+    if (mode === "static") return cleanBase;
 
     let disposed = false;
     let scene: JourneyScene | null = null;
@@ -234,9 +222,6 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
     let revert: (() => void) | null = null;
     const state = { p: 0 };
     const calm = mode === "calm";
-    // video vero dell'hero anche con la scena 3D (fermo sul poster con prefers-reduced-motion)
-    const heroVideo = root.querySelector<HTMLVideoElement>("[data-sj-video]");
-    if (heroVideo && !calm) void heroVideo.play().catch(() => {});
     const scrollProgress = () => {
       const r = root.getBoundingClientRect();
       const span = r.height - window.innerHeight;
@@ -256,6 +241,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       el.style.visibility = v < 0.01 ? "hidden" : "visible";
       el.style.pointerEvents = v > 0.6 ? "auto" : "none";
       for (const a of links[i]) a.tabIndex = v > 0.6 ? 0 : -1;
+      // la clip dell'hero (se c'è) sfuma insieme al pannello dell'hero
+      if (i === 0) root.style.setProperty("--sj-hero", String(v));
     };
     const setHud = (c: number, s: number, p: number) => {
       if (c !== chapter) {
@@ -290,7 +277,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       try {
         const mod = await import("@/lib/journey/scene");
         if (disposed) return;
-        scene = mod.createJourneyScene(canvas, { compact: Math.min(window.innerWidth, window.innerHeight) < 600 });
+        // con la clip dell'hero il 3D è trasparente: si vede la clip dietro al pezzo
+        scene = mod.createJourneyScene(canvas, { compact: Math.min(window.innerWidth, window.innerHeight) < 600, transparent: Boolean(activeHeroClip()) });
       } catch {
         // WebGL non disponibile davvero: capitoli statici con le foto
         root.dataset.mode = "static";
@@ -403,6 +391,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
           <RotateCcw aria-hidden="true" strokeWidth={1.75} />
           {t.replayIntro}
         </button>
+        {/* clip cinematografica in loop dietro al 3D (vuota finché non arriva: src/data/hero-clip.ts) */}
+        <HeroClip />
         <canvas ref={canvasRef} className="sj-canvas" aria-hidden="true" />
         <div className="sj-veil" aria-hidden="true" />
 
@@ -457,16 +447,6 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
                 </NextLink>
               </p>
             </div>
-            {/* video vero dal reparto (21/11/2026): in basso a destra sopra la scena 3D, al posto della foto senza scena */}
-            <figure className="sjv-media sjv-media--video">
-              <video data-sj-video muted loop playsInline preload="metadata" poster="/hero/flessibile-mano.webp" width={720} height={900} aria-label={t.heroVideoAlt}>
-                <source src="/hero/flessibile-mano.mp4" type="video/mp4" />
-              </video>
-              <figcaption>
-                <span>{t.heroVideoRec}</span>
-                {t.heroVideoCap}
-              </figcaption>
-            </figure>
           </article>
 
           {/* 2 · Entrata nella flangia */}

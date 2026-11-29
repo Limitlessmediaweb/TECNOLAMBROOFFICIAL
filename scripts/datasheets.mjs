@@ -49,7 +49,7 @@ const CSS = `
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: Archivo, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif; color: #171e2c; font-size: 9pt; line-height: 1.35; }
 header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5pt solid #0066cc; padding-bottom: 8pt; }
-header img { width: 40mm; }
+header img { width: 46mm; }
 header .meta { text-align: right; font-size: 8pt; color: #495765; text-transform: uppercase; letter-spacing: .08em; }
 h1 { font-size: 19pt; font-weight: 800; margin: 9pt 0 2pt; letter-spacing: -.01em; }
 .sub { color: #495765; font-size: 9.5pt; }

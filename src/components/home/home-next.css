@@ -1,6 +1,9 @@
 /*
  * Sezioni della home dopo il percorso (components/home/HomeNext.tsx).
- * Stessa palette della scena (journey.css): fondo blu-grafite, blu Tecnolambro, azzurro del segnale.
+ * Stessa identità della scena (journey.css): blu-grafite, blu Tecnolambro, azzurro del segnale.
+ * 29/11/2026, meno monotona: fasce scure alternate a due fasce chiare (grigio chiarissimo), una foto
+ * vera a tutta larghezza, composizioni diverse, accento caldo rame (--metal-copper*, globals.css),
+ * titoli enormi contro testi tecnici in monospazio. Un solo bagliore in tutta la parte (la CTA no).
  * Mobile first: una colonna fino a 40rem, griglie più larghe sopra. Nessun elemento più largo dello schermo.
  */
 
@@ -13,23 +16,42 @@
   --sj-blue: #0070bd;
   --sj-blue-hi: #1b8ee0;
   --sj-ice: #8fd0ff;
+  --hx-copper: var(--metal-copper-hi);
+  --hx-lead-ink: #cfdbe4;
   --hx-gutter: clamp(1rem, 5.2vw, 5.5rem);
   position: relative;
   overflow-x: clip;
-  background:
-    radial-gradient(60rem 30rem at 85% 0%, rgb(0 112 189 / 0.14), transparent 70%),
-    linear-gradient(var(--sj-bg), var(--sj-bg-2) 55%, var(--sj-bg));
+  background: var(--sj-bg);
   color: var(--sj-ink);
   color-scheme: dark;
+}
+
+/* Fasce: scure (fondo della scena) e chiare (grigio chiarissimo, testi scuri) */
+.hx-band {
+  position: relative;
+  background: linear-gradient(var(--sj-bg), var(--sj-bg-2) 70%, var(--sj-bg));
+}
+.hx-band:first-child {
+  background:
+    radial-gradient(60rem 30rem at 85% 0%, rgb(0 112 189 / 0.14), transparent 70%),
+    linear-gradient(var(--sj-bg), var(--sj-bg-2) 70%, var(--sj-bg));
+}
+.hx-band--light {
+  --sj-ink: #111923;
+  --sj-muted: #4a5867;
+  --sj-line: rgb(17 25 35 / 0.14);
+  --sj-ice: #005fa3;
+  --hx-copper: var(--metal-copper-ink);
+  --hx-lead-ink: #2b3744;
+  background: #eef1f4;
+  color: var(--sj-ink);
+  color-scheme: light;
 }
 
 .hx-section {
   max-width: 88rem;
   margin-inline: auto;
-  padding: clamp(4.5rem, 10vw, 9rem) var(--hx-gutter) 0;
-}
-.hx-section:last-child {
-  padding-bottom: clamp(4.5rem, 10vw, 9rem);
+  padding: clamp(4.5rem, 10vw, 9rem) var(--hx-gutter);
 }
 
 /* ------------------------------------------------------------------ testi */
@@ -44,30 +66,47 @@
   text-transform: uppercase;
   color: var(--sj-muted);
 }
+/* linea del segnale in rame davanti a ogni occhiello */
+.hx-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1.75rem;
+  height: 2px;
+  background: var(--hx-copper);
+}
 .hx-title {
   margin-top: 1rem;
   max-width: 18ch;
   font-family: var(--font-display);
-  font-weight: 640;
+  font-weight: 680;
   font-variation-settings: "wdth" 106;
-  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.2rem, 1.1rem + 4.2vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
   text-wrap: balance;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
+/* da tablet in su le parole non si spezzano (c'è spazio): solo sui telefoni stretti col tedesco */
+@media (min-width: 48rem) {
+  .hx-title {
+    hyphens: manual;
+    overflow-wrap: normal;
+  }
+}
 .hx-title--xl {
-  font-size: clamp(2.1rem, 0.9rem + 5.6vw, 6.5rem);
-  line-height: 0.92;
+  font-weight: 760;
+  font-size: clamp(2.5rem, 0.7rem + 7.2vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
 }
 
 .hx-lead {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   max-width: 52ch;
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
   line-height: 1.55;
-  color: #cfdbe4;
+  color: var(--hx-lead-ink);
 }
 
 .hx-h3 {
@@ -105,7 +144,7 @@
   transition: translate 0.3s var(--ease-out-quart);
 }
 .hx-link:hover {
-  text-decoration-color: var(--sj-ice);
+  text-decoration-color: var(--hx-copper);
 }
 .hx-link:hover svg {
   translate: 0.25rem 0;
@@ -120,13 +159,117 @@
   max-width: 100%;
 }
 
+/* ------------------------------------------------------------------ foto vere */
+
+.hx-photo {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+.hx-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.hx-photo--tall img {
+  aspect-ratio: 4 / 5;
+}
+.hx-photo--wide img {
+  aspect-ratio: 4 / 3;
+}
+.hx-photo--lead img {
+  aspect-ratio: 4 / 5;
+}
+.hx-photo figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sj-muted);
+}
+
+/* Foto a tutta larghezza (dopo i prodotti): niente bordi, anno enorme in rame */
+.hx-bleed {
+  position: relative;
+  margin: 0;
+  height: clamp(22rem, 58vw, 46rem);
+  overflow: hidden;
+  background: #05090d;
+}
+.hx-bleed img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.hx-bleed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(5 9 13 / 0.88) 0%, rgb(5 9 13 / 0.35) 38%, rgb(5 9 13 / 0) 62%),
+    linear-gradient(var(--sj-bg) 0, rgb(7 13 19 / 0) 4rem);
+}
+.hx-bleed-cap {
+  position: absolute;
+  left: var(--hx-gutter);
+  right: var(--hx-gutter);
+  bottom: clamp(1.25rem, 4vw, 3rem);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 2rem;
+}
+.hx-bleed-year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+  font-size: clamp(4.5rem, 2rem + 13vw, 15rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--hx-copper);
+}
+.hx-bleed-text {
+  padding-bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e3eaf0;
+}
+
 /* ------------------------------------------------------------------ gamma */
+
+.hx-split {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+@media (min-width: 64rem) {
+  .hx-split {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
+  }
+}
+@media (max-width: 63.99rem) {
+  .hx-split .hx-photo--tall {
+    max-width: 26rem;
+  }
+  .hx-split .hx-photo--tall img {
+    aspect-ratio: 16 / 10;
+  }
+}
 
 .hx-cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 @media (min-width: 40rem) {
   .hx-cards {
@@ -171,7 +314,7 @@
   }
 }
 .hx-card:hover {
-  border-color: rgb(143 208 255 / 0.6);
+  border-color: rgb(224 145 94 / 0.6);
   background: rgb(12 24 34 / 0.95);
   translate: 0 -3px;
 }
@@ -218,7 +361,7 @@
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
-  color: var(--sj-ice);
+  color: var(--hx-copper);
 }
 .hx-card-arrow {
   position: absolute;
@@ -232,7 +375,7 @@
     color 0.3s var(--ease-out-quart);
 }
 .hx-card:hover .hx-card-arrow {
-  color: var(--sj-ice);
+  color: var(--hx-copper);
   translate: 2px -2px;
 }
 .hx-more {
@@ -250,6 +393,13 @@
 @media (min-width: 64rem) {
   .hx-config {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  /* pezzo a sinistra, testo a destra (le sezioni vicine hanno il testo a sinistra) */
+  .hx-config--flip {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .hx-config--flip .hx-config-stage {
+    order: -1;
   }
 }
 .hx-config .hx-btn {
@@ -303,26 +453,23 @@
   opacity: 1;
 }
 
-/* ------------------------------------------------------------------ su misura */
+/* ------------------------------------------------------------------ su misura (fascia chiara) */
 
 .hx-custom-inner {
   display: grid;
-  gap: 1.5rem;
-  padding: clamp(1.75rem, 5vw, 3.5rem);
-  border: 1px solid var(--sj-line);
-  border-radius: 0.75rem;
-  background: rgb(12 24 34 / 0.6);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
 }
-@media (min-width: 52rem) {
+@media (min-width: 64rem) {
   .hx-custom-inner {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
 }
 .hx-custom-icon {
-  width: 3rem;
-  height: 3rem;
-  color: var(--sj-ice);
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--hx-copper);
 }
 .hx-formats {
   display: flex;
@@ -333,11 +480,12 @@
 .hx-formats span:not(.sr-only) {
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--sj-line);
-  border-radius: 0.35rem;
+  border-radius: 2px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--sj-ink);
+  background: rgb(255 255 255 / 0.6);
 }
 
 /* ------------------------------------------------------------------ chi siamo */
@@ -345,8 +493,8 @@
 .hx-stats {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--sj-line);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 2px solid var(--hx-copper);
 }
 @media (min-width: 48rem) {
   .hx-stats {
@@ -356,7 +504,7 @@
 .hx-stats > div {
   display: flex;
   flex-direction: column-reverse;
-  gap: 0.6rem;
+  gap: 0.75rem;
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--sj-line);
 }
@@ -368,15 +516,21 @@
 }
 .hx-stats dd {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-size: clamp(3rem, 5.4vw, 8rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   font-variation-settings: "wdth" 112;
-  color: var(--sj-ink);
+  color: var(--hx-copper);
+  white-space: nowrap;
 }
 .hx-stats dt {
-  max-width: 22ch;
+  max-width: 24ch;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
   color: var(--sj-muted);
 }
 .hx-iso {
@@ -397,11 +551,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  align-items: end;
 }
 @media (min-width: 48rem) {
   .hx-photos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 .hx .photo-slot-frame {
@@ -412,40 +567,49 @@
   color: var(--sj-muted);
 }
 
-/* ------------------------------------------------------------------ settori */
+/* ------------------------------------------------------------------ settori (fascia chiara) */
 
 .hx-sectors {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-@media (min-width: 40rem) {
-  .hx-sectors {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 72rem) {
-  .hx-sectors {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--sj-line);
 }
 .hx-sectors li {
   display: grid;
-  gap: 0.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--sj-line);
-  border-radius: 0.5rem;
-  background: rgb(12 24 34 / 0.5);
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0;
+  border-bottom: 1px solid var(--sj-line);
+}
+@media (min-width: 48rem) {
+  .hx-sectors li {
+    grid-template-columns: 5rem minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: baseline;
+  }
+}
+.hx-sector-num {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  color: var(--hx-copper);
+}
+@media (min-width: 48rem) {
+  .hx-sector-num {
+    grid-row: auto;
+  }
 }
 .hx-sector-name {
   font-family: var(--font-display);
-  font-weight: 620;
-  font-size: 1.125rem;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 .hx-sector-text {
-  font-size: 0.925rem;
-  line-height: 1.5;
+  font-size: 0.975rem;
+  line-height: 1.55;
   color: var(--sj-muted);
 }
 
@@ -453,13 +617,8 @@
 
 .hx-cta-inner {
   position: relative;
-  padding: clamp(2rem, 6vw, 5rem);
-  border: 1px solid var(--sj-line);
-  border-radius: 0.75rem;
-  background:
-    radial-gradient(40rem 20rem at 100% 100%, rgb(0 112 189 / 0.28), transparent 70%),
-    rgb(12 24 34 / 0.7);
-  overflow: hidden;
+  padding: clamp(2rem, 6vw, 5rem) 0 0;
+  border-top: 2px solid var(--hx-copper);
 }
 .hx-cta-row {
   display: flex;
@@ -500,10 +659,12 @@
 .hx-contacts dt svg {
   width: 0.9rem;
   height: 0.9rem;
+  color: var(--hx-copper);
 }
 .hx-contacts dd {
   margin-top: 0.3rem;
-  font-size: 1.125rem;
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
   overflow-wrap: anywhere;
 }
 .hx-contacts a {
@@ -511,5 +672,5 @@
   text-decoration: none;
 }
 .hx-contacts a:hover {
-  color: var(--sj-ice);
+  color: var(--hx-copper);
 }

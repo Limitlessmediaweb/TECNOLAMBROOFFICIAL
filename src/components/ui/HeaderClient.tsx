@@ -22,7 +22,7 @@ export function NavList({ items, variant }: { items: Item[]; variant: "desktop" 
               href={item.href}
               aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
               className={cn(
-                "relative rounded-full px-3 py-2 text-[0.9rem] text-muted transition-colors hover:text-fg",
+                "relative whitespace-nowrap rounded-full px-3 py-2 text-[0.9rem] text-muted transition-colors hover:text-fg",
                 "aria-[current=page]:text-fg aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-px aria-[current=page]:after:bg-accent",
               )}
             >
@@ -86,7 +86,7 @@ export function MobileMenu({
       <button
         type="button"
         onClick={open}
-        className="grid size-11 place-items-center rounded-full border border-line-strong lg:hidden"
+        className="grid size-11 place-items-center rounded-full border border-line-strong min-[75rem]:hidden"
         aria-label={openLabel}
         aria-haspopup="dialog"
       >
@@ -98,7 +98,7 @@ export function MobileMenu({
           if ((e.target as Element).closest("a")) close();
         }}
         aria-label={label}
-        className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-bg p-0 text-fg backdrop:bg-bg/80 open:flex open:flex-col lg:hidden"
+        className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-bg p-0 text-fg backdrop:bg-bg/80 open:flex open:flex-col min-[75rem]:hidden"
       >
         <div className="container-site flex h-16 shrink-0 items-center justify-between border-b border-line">
           {wordmark}

@@ -264,9 +264,9 @@ export function Intro({ tagline, skipLabel, label }: Props) {
         </svg>
 
         <div className="text-center" aria-hidden="true">
-          {/* logo originale (public/brand/tecnolambro-logo.svg) su riquadro bianco */}
+          {/* logo della prima versione (public/brand/tecnolambro-logo.svg), senza riquadro */}
           <div data-word style={{ opacity: 0 }}>
-            <BrandLogo alt="" className="h-[clamp(3.25rem,9vw,6.5rem)] !rounded-lg !px-4 !py-3" />
+            <BrandLogo alt="" className="h-[clamp(5.5rem,22vw,10rem)]" />
           </div>
           <p data-tagline className="annot mt-4 tracking-[0.32em] text-primary-ink" style={{ opacity: 0 }}>
             {tagline}

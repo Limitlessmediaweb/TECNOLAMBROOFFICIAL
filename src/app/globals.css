@@ -15,6 +15,11 @@
   --logo-blue: #0070bd;
   --logo-grey: #a1adb7;
   --logo-graphite: #3c404c;
+  /* secondo colore, caldo: il rame/ottone del metallo vero (accento su numeri, dettagli, linee del
+     segnale; il blu resta il principale). -hi sui fondi scuri (6,9:1), -ink sui fondi chiari (5,9:1) */
+  --metal-copper: #c8743f;
+  --metal-copper-hi: #e0915e;
+  --metal-copper-ink: #94461b;
 }
 
 :root,
@@ -263,23 +268,19 @@
 /* ------------------------------------------------------------ components */
 
 @layer components {
-  /* Logo originale su riquadro bianco (non esiste una versione ufficiale per fondo scuro).
-     Altezza dal contenitore, larghezza automatica: proporzioni sempre bloccate. */
-  .brand-plate {
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-    height: 2.25rem;
-    padding: 0.3rem 0.5rem;
-    border-radius: 0.375rem;
-    background: #fff;
-    box-shadow: 0 0 0 1px rgb(16 24 32 / 0.08);
+  /* Logo della prima versione (BrandLogo): niente riquadro. La riga in maiuscolo è scura sui fondi
+     chiari e bianca sui fondi scuri (tema scuro, sezioni data-tone="dark", header sopra una zona scura). */
+  .brand-logo {
+    --logo-ink: #2c2e35;
   }
-  .brand-plate-img {
-    display: block;
-    height: 100%;
-    width: auto;
-    max-width: none;
+  :root[data-theme="dark"] .brand-logo,
+  [data-tone="dark"] .brand-logo,
+  html[data-dark-header] header.fixed .brand-logo,
+  .brand-logo[data-on="dark"] {
+    --logo-ink: #ffffff;
+  }
+  .brand-logo[data-on="light"] {
+    --logo-ink: #2c2e35;
   }
 
   .btn {

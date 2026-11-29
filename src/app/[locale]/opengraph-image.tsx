@@ -13,7 +13,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-/** Logo originale (PNG ad alta risoluzione ricavato dal vettoriale aziendale), proporzioni 2400 × 452 */
+/** Logo della prima versione (PNG 2400 px dal vettoriale, scripts/brand/logo-png.mjs), proporzioni 508 : 168 */
 const LOGO_SRC = `data:image/png;base64,${readFileSync(join(process.cwd(), "public", "brand", "tecnolambro-logo-2400.png")).toString("base64")}`;
 
 /** Immagine Open Graph: logo originale su fondo chiaro, guida d'onda a linee, onda blu. Colori da data/brand. */
@@ -35,7 +35,7 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
           <path d={wave} stroke={LOGO.blue} strokeWidth="4" fill="none" />
         </svg>
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse accetta solo <img> */}
-        <img src={LOGO_SRC} width={557} height={105} alt="Tecnolambro" style={{ display: "flex" }} />
+        <img src={LOGO_SRC} width={480} height={159} alt="Tecnolambro" style={{ display: "flex" }} />
         <div style={{ display: "flex", flexDirection: "column", marginTop: 36, fontSize: 84, fontWeight: 800, lineHeight: 1, textTransform: "uppercase" }}>
           <span>{t("titleA")}</span>
           <span style={{ color: THEME.light.accent, fontWeight: 300, textTransform: "none", marginTop: 12 }}>{t("since")}</span>

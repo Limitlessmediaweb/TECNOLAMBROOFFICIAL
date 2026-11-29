@@ -23,7 +23,7 @@ const PRIMARY: { href: StaticPathname; key: string }[] = [
 
 /** Logo originale (BrandLogo): nell'header, nel menu del telefono e nel footer */
 export function Wordmark({ className }: { className?: string }) {
-  return <BrandLogo alt="Tecnolambro" priority className={cn("h-8 sm:h-9 lg:h-10", className)} />;
+  return <BrandLogo alt="Tecnolambro" priority className={cn("h-11 sm:h-12 lg:h-[3.75rem]", className)} />;
 }
 
 /**
@@ -47,7 +47,8 @@ export async function Header() {
           <span className="sr-only">, {t("homeShort")}</span>
         </NextLink>
 
-        <nav aria-label={t("label")} className="hidden lg:block">
+        {/* menu completo da 1200 px: sotto (anche 800-1199 px) il menu compatto, mai voci a capo */}
+        <nav aria-label={t("label")} className="hidden min-[75rem]:block">
           <NavList items={primary} variant="desktop" />
         </nav>
 

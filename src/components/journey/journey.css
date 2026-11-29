@@ -946,52 +946,78 @@ html[data-js]:not([data-touch]) .sj[data-sj-fade="1"] .sj-stage::after {
   display: none;
 }
 
-/* media vero: sotto il testo sui telefoni, in basso a destra sopra la scena sul desktop */
-.sjv-media {
-  margin-top: 1.5rem;
+/* ------------------------------------------------ clip in loop dietro al 3D dell'hero (HeroClip)
+   Esiste solo quando c'è una clip (src/data/hero-clip.ts). A tutto schermo, sotto la scena 3D
+   (trasparente in quel caso) e sotto il velo che tiene leggibile il testo. */
+.sj-clip {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  z-index: 0;
+  overflow: hidden;
+  background: #05090d center / cover no-repeat;
+  pointer-events: none;
 }
-.sjv-media figcaption {
-  display: block;
-  margin-top: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  color: var(--sj-muted);
-}
-.sjv-media figcaption span {
-  display: block;
-  color: #ff6b6b;
-  letter-spacing: 0.1em;
-}
-.sjv-media--video video {
-  display: block;
-  width: min(100%, 15rem);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 0.6rem;
-  border: 1px solid var(--sj-line);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
-}
-
-
-
-/* scena 3D attiva (desktop): il video sta in basso a destra sopra la scena */
-@media (min-width: 64rem) {
-  html[data-js]:not([data-touch]) .sj[data-hero]:not([data-mode="static"]) .sj-panel--hero .sjv-media {
-    position: absolute;
-    right: calc(var(--sj-gutter) + 3.5rem);
-    bottom: clamp(2.5rem, 6vh, 4.5rem);
-    margin: 0;
-    z-index: 2;
-  }
-  html[data-js]:not([data-touch]) .sj[data-hero]:not([data-mode="static"]) .sj-panel--hero .sjv-media--video video {
-    width: clamp(9rem, min(12vw, 24vh), 14rem);
-  }
-
-}
-/* senza scena 3D (telefoni, tablet, niente WebGL): il video prende il posto della foto dell'hero */
-.sj[data-hero] .sjv-media--video video {
+.sj-clip video {
   width: 100%;
-  max-width: 26rem;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out-quart);
+}
+.sj-clip[data-playing] video {
+  opacity: 1;
+}
+/* senza scena (telefoni, tablet): la clip riempie la prima schermata, il testo sta sopra */
+.sj-stage:has(.sj-clip) .sj-panel--hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  background: linear-gradient(to top, rgb(5 10 15 / 0.92) 0%, rgb(5 10 15 / 0.55) 45%, rgb(5 10 15 / 0.25) 100%);
+}
+html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
+  .sj-clip {
+    height: 100%;
+    opacity: var(--sj-hero, 1);
+  }
+  .sj-stage:has(.sj-clip) .sj-panel--hero {
+    position: absolute;
+    min-height: 0;
+    background: none;
+  }
+}
+
+/* ------------------------------------------------ secondo colore caldo (29/11/2026)
+   Rame del metallo vero (flessibili, curve in rame, flange in ottone) come accento su numeri,
+   dettagli e linee del segnale. Il blu resta il colore principale. Solo colori: nessun effetto
+   sullo scroll o sulla scena. */
+.sj {
+  --sj-copper: var(--metal-copper-hi);
+}
+.sj-facts dt {
+  color: var(--sj-copper);
+}
+.sj-legend-mark {
+  background: var(--sj-copper);
+  box-shadow: 0 0 12px rgb(224 145 94 / 0.7);
+}
+html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
+  .sj-hud-rail span {
+    background: var(--sj-copper);
+    box-shadow: 0 0 8px rgb(224 145 94 / 0.7);
+  }
+  .sj-hud-mm {
+    color: var(--sj-copper);
+  }
+}
+
+/* Schermi medi (768-1199 px, 29/11/2026): colonna di testo dell'hero più stretta, così il pezzo 3D
+   (più piccolo e spostato a destra in scene.ts) non le passa sotto. */
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) .sj-panel--hero .sj-copy {
+    width: min(34rem, 50vw);
+  }
+  .sj[data-hero] .sj-panel--hero .sj-title--xl {
+    font-size: clamp(2.6rem, min(1rem + 4.6vw, 9vh), 4.75rem);
+  }
 }

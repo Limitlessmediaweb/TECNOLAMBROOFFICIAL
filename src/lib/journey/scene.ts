@@ -242,8 +242,10 @@ function flangeGeometry(): THREE.ExtrudeGeometry {
   return new THREE.ExtrudeGeometry(f, { depth: FL - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 2, curveSegments: 18 }).translate(0, 0, bevel);
 }
 
-export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: boolean }): JourneyScene {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
+/** `transparent`: fondo trasparente, per vedere dietro al pezzo la clip in loop dell'hero (HeroClip) */
+export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: boolean; transparent?: boolean }): JourneyScene {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: Boolean(opts.transparent), premultipliedAlpha: true, powerPreference: "high-performance" });
+  if (opts.transparent) renderer.setClearColor(0x000000, 0);
   const maxRatio = opts.compact ? 1.5 : 1.75;
   let ratio = Math.min(window.devicePixelRatio || 1, maxRatio);
   renderer.setPixelRatio(ratio);
@@ -277,7 +279,8 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
   );
   backdrop.frustumCulled = false;
   backdrop.renderOrder = -10;
-  scene.add(backdrop);
+  // con la clip dell'hero il fondale è la clip stessa (e, dopo l'hero, il fondo CSS della scena)
+  if (!opts.transparent) scene.add(backdrop);
 
   /* Materiali: rame, argento, ottone dorato, acciaio della viteria */
   const texA = brushed(7);
@@ -544,6 +547,8 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
   let aspect = 1;
   let portrait = false;
   let dHero = 200;
+  /** schermi medi (800-1100 px, finestra quasi quadrata): nell'apertura il pezzo è più piccolo e più a destra, per non finire sotto il testo */
+  let heroShift = 0.17;
   let dWide = 600;
   let fovIn = 74;
   const FOV_OUT = 32;
@@ -565,6 +570,9 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
     camera.aspect = aspect;
     const tv = Math.tan(THREE.MathUtils.degToRad(FOV_OUT / 2));
     dHero = Math.max(FLANGE / (0.38 * 2 * tv), FLANGE / (0.4 * 2 * tv * aspect));
+    const mid = portrait ? 0 : clamp01((1.8 - aspect) / (1.8 - 0.8));
+    dHero *= 1 + 0.55 * mid;
+    heroShift = 0.17 + 0.13 * mid;
     dWide = (radius * (portrait ? 1.12 : 1.14)) / Math.sin(halfAngle(FOV_WIDE));
     fovIn = portrait ? 94 : 74;
   }
@@ -656,7 +664,7 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
       cPos.set(Math.sin(yaw) * z, (portrait ? 20 : 15) * w * (1 - e), Math.cos(yaw) * z);
       cAim.set(0, 0, -10 - 6 * e - 20 * w);
       fov = lerp(FOV_OUT, fovIn, sstep(0.55, 1, x));
-      shiftX = (portrait ? 0 : 0.17) * w;
+      shiftX = (portrait ? 0 : heroShift) * w;
       shiftY = (portrait ? 0.3 : 0.02) * w;
       pulseAmount = 1 - sstep(0.75, 0.98, x);
       inside = sstep(0.6, 1, x);

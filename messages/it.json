@@ -1803,7 +1803,9 @@
       "title": "Le famiglie di prodotto",
       "text": "Misure WR e flange dal catalogo Tecnolambro. Ogni famiglia si configura in 3D o si chiede a preventivo.",
       "sizes": "{count, plural, one {# misura} other {# misure}}",
-      "all": "Tutti i prodotti"
+      "all": "Tutti i prodotti",
+      "photoAlt": "Guide d’onda flessibili dorate appena piegate",
+      "photoCap": "Flessibili twistabili dorate"
     },
     "config": {
       "eyebrow": "Configuratore 3D",
@@ -1819,7 +1821,8 @@
       "text": "Caricate il file: l’ufficio tecnico lo verifica e vi risponde con il preventivo in %quoteTime%.",
       "formatsLabel": "Formati accettati",
       "cta": "Carica il disegno",
-      "more": "Come lavoriamo su misura"
+      "more": "Come lavoriamo su misura",
+      "photoAlt": "Flangia in ottone lavorata e montata su una guida d’onda"
     },
     "about": {
       "eyebrow": "Chi siamo",
@@ -1847,7 +1850,9 @@
         "flangesAlt": "Guide d’onda flessibili con le flange montate",
         "test": "Collaudo",
         "testAlt": "Analizzatore di rete al banco di collaudo",
-        "flangesProvisional": "Guide d’onda flessibili con le flange montate"
+        "flangesProvisional": "Guide d’onda flessibili con le flange montate",
+        "workshop": "Il reparto",
+        "workshopAlt": "Il reparto produzione Tecnolambro con le macchine per le guide flessibili"
       }
     },
     "sectors": {
@@ -1880,6 +1885,11 @@
       "contacts": "Tutti i contatti",
       "phone": "Cellulare",
       "email": "Email"
+    },
+    "band": {
+      "caption": "Reparto Tecnoflex · Miradolo Terme (PV)",
+      "alt": "Le macchine Tecnoflex nel reparto dove nascono le guide d’onda flessibili Tecnolambro",
+      "since": "dal 1987"
     }
   },
   "productsPage": {

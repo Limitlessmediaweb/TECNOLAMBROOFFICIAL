@@ -1803,7 +1803,9 @@
       "title": "Product families",
       "text": "WR sizes and flanges from the Tecnolambro catalogue. Every family can be configured in 3D or quoted on request.",
       "sizes": "{count, plural, one {# size} other {# sizes}}",
-      "all": "All products"
+      "all": "All products",
+      "photoAlt": "Gold-plated flexible waveguides, freshly bent",
+      "photoCap": "Gold-plated twistable flexibles"
     },
     "config": {
       "eyebrow": "3D configurator",
@@ -1819,7 +1821,8 @@
       "text": "Upload the file: our engineering office checks it and replies with a quotation in %quoteTime%.",
       "formatsLabel": "Accepted formats",
       "cta": "Upload your drawing",
-      "more": "How custom work goes"
+      "more": "How custom work goes",
+      "photoAlt": "Machined brass flange fitted to a waveguide"
     },
     "about": {
       "eyebrow": "About us",
@@ -1847,7 +1850,9 @@
         "flangesAlt": "Flexible waveguides with flanges fitted",
         "test": "Testing",
         "testAlt": "Network analyser on the test bench",
-        "flangesProvisional": "Flexible waveguides with flanges fitted"
+        "flangesProvisional": "Flexible waveguides with flanges fitted",
+        "workshop": "The workshop",
+        "workshopAlt": "The Tecnolambro production floor with the machines for flexible waveguides"
       }
     },
     "sectors": {
@@ -1880,6 +1885,11 @@
       "contacts": "All contacts",
       "phone": "Mobile",
       "email": "Email"
+    },
+    "band": {
+      "caption": "Tecnoflex department · Miradolo Terme (PV), Italy",
+      "alt": "The Tecnoflex machines in the department where Tecnolambro flexible waveguides are made",
+      "since": "since 1987"
     }
   },
   "productsPage": {

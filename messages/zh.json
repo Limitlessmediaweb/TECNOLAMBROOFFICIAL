@@ -1803,7 +1803,9 @@
       "title": "产品系列",
       "text": "Tecnolambro 目录中的 WR 尺寸和法兰。每个系列均可 3D 配置或按需报价。",
       "sizes": "{count, plural, other {# 种尺寸}}",
-      "all": "全部产品"
+      "all": "全部产品",
+      "photoAlt": "刚弯好的镀金柔性波导",
+      "photoCap": "镀金可扭柔性波导"
     },
     "config": {
       "eyebrow": "3D 配置器",
@@ -1819,7 +1821,8 @@
       "text": "上传文件：我们的技术部门审核后将在 %quoteTime% 内回复报价。",
       "formatsLabel": "支持的格式",
       "cta": "上传图纸",
-      "more": "定制流程"
+      "more": "定制流程",
+      "photoAlt": "加工完成并装在波导上的黄铜法兰"
     },
     "about": {
       "eyebrow": "关于我们",
@@ -1847,7 +1850,9 @@
         "flangesAlt": "已装配法兰的柔性波导",
         "test": "测试",
         "testAlt": "测试台上的网络分析仪",
-        "flangesProvisional": "已装配法兰的柔性波导"
+        "flangesProvisional": "已装配法兰的柔性波导",
+        "workshop": "车间",
+        "workshopAlt": "Tecnolambro 生产车间及柔性波导设备"
       }
     },
     "sectors": {
@@ -1880,6 +1885,11 @@
       "contacts": "全部联系方式",
       "phone": "手机",
       "email": "电子邮件"
+    },
+    "band": {
+      "caption": "Tecnoflex 车间 · 意大利 Miradolo Terme (PV)",
+      "alt": "Tecnolambro 柔性波导生产车间里的 Tecnoflex 设备",
+      "since": "始于 1987"
     }
   },
   "productsPage": {

@@ -1803,7 +1803,9 @@
       "title": "Produktfamilien",
       "text": "WR-Größen und Flansche aus dem Tecnolambro-Katalog. Jede Familie ist im 3D-Konfigurator einstellbar oder auf Anfrage erhältlich.",
       "sizes": "{count, plural, one {# Größe} other {# Größen}}",
-      "all": "Alle Produkte"
+      "all": "Alle Produkte",
+      "photoAlt": "Vergoldete flexible Hohlleiter, frisch gebogen",
+      "photoCap": "Vergoldete verdrehbare Flexible"
     },
     "config": {
       "eyebrow": "3D-Konfigurator",
@@ -1819,7 +1821,8 @@
       "text": "Laden Sie die Datei hoch: Unser Konstruktionsbüro prüft sie und antwortet mit einem Angebot in %quoteTime%.",
       "formatsLabel": "Akzeptierte Formate",
       "cta": "Zeichnung hochladen",
-      "more": "So läuft eine Sonderanfertigung"
+      "more": "So läuft eine Sonderanfertigung",
+      "photoAlt": "Bearbeiteter Messingflansch an einem Hohlleiter"
     },
     "about": {
       "eyebrow": "Unternehmen",
@@ -1847,7 +1850,9 @@
         "flangesAlt": "Flexible Hohlleiter mit montierten Flanschen",
         "test": "Prüfung",
         "testAlt": "Netzwerkanalysator am Prüfstand",
-        "flangesProvisional": "Flexible Hohlleiter mit montierten Flanschen"
+        "flangesProvisional": "Flexible Hohlleiter mit montierten Flanschen",
+        "workshop": "Die Werkstatt",
+        "workshopAlt": "Die Fertigung von Tecnolambro mit den Maschinen für flexible Hohlleiter"
       }
     },
     "sectors": {
@@ -1880,6 +1885,11 @@
       "contacts": "Alle Kontakte",
       "phone": "Mobil",
       "email": "E-Mail"
+    },
+    "band": {
+      "caption": "Abteilung Tecnoflex · Miradolo Terme (PV), Italien",
+      "alt": "Die Tecnoflex-Maschinen in der Abteilung, in der die flexiblen Hohlleiter von Tecnolambro entstehen",
+      "since": "seit 1987"
     }
   },
   "productsPage": {

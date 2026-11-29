@@ -1803,7 +1803,9 @@
       "title": "Familias de productos",
       "text": "Tamaños WR y bridas del catálogo Tecnolambro. Cada familia se puede configurar en 3D o presupuestar bajo pedido.",
       "sizes": "{count, plural, one {# tamaño} other {# tamaños}}",
-      "all": "Todos los productos"
+      "all": "Todos los productos",
+      "photoAlt": "Guías de onda flexibles doradas recién dobladas",
+      "photoCap": "Flexibles torsionables doradas"
     },
     "config": {
       "eyebrow": "Configurador 3D",
@@ -1819,7 +1821,8 @@
       "text": "Suba el archivo: nuestra oficina técnica lo revisa y responde con un presupuesto en %quoteTime%.",
       "formatsLabel": "Formatos aceptados",
       "cta": "Subir su plano",
-      "more": "Cómo funciona el trabajo a medida"
+      "more": "Cómo funciona el trabajo a medida",
+      "photoAlt": "Brida de latón mecanizada y montada en una guía de onda"
     },
     "about": {
       "eyebrow": "La empresa",
@@ -1847,7 +1850,9 @@
         "flangesAlt": "Guías de onda flexibles con las bridas montadas",
         "test": "Prueba",
         "testAlt": "Analizador de redes en el banco de pruebas",
-        "flangesProvisional": "Guías de onda flexibles con las bridas montadas"
+        "flangesProvisional": "Guías de onda flexibles con las bridas montadas",
+        "workshop": "El taller",
+        "workshopAlt": "El área de producción de Tecnolambro con las máquinas para guías flexibles"
       }
     },
     "sectors": {
@@ -1880,6 +1885,11 @@
       "contacts": "Todos los contactos",
       "phone": "Móvil",
       "email": "Correo electrónico"
+    },
+    "band": {
+      "caption": "Departamento Tecnoflex · Miradolo Terme (PV), Italia",
+      "alt": "Las máquinas Tecnoflex en el departamento donde se fabrican las guías de onda flexibles Tecnolambro",
+      "since": "desde 1987"
     }
   },
   "productsPage": {
